@@ -1,0 +1,53 @@
+<view class="page" wx:if="{{article}}">
+  <image class="hero-image" src="{{article.cover}}" mode="aspectFill"></image>
+
+  <view class="article-card">
+    <view class="meta-row">
+      <text class="badge">{{article.categoryName}}</text>
+      <text class="meta">{{article.source}} · {{article.timeText}}</text>
+    </view>
+    <view class="title">{{article.title}}</view>
+    <view class="summary">{{article.summary}}</view>
+
+    <view class="heat-strip">
+      <view class="heat-item">
+        <view class="heat-value">{{article.heatLabel}}</view>
+        <view class="heat-label">全网热度</view>
+      </view>
+      <view class="heat-item">
+        <view class="heat-value">{{article.trendText}}</view>
+        <view class="heat-label">{{article.heatSource}}</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="action-btn primary-btn" bindtap="onToggleFavorite">
+        {{isFavorite ? '取消收藏' : '收藏新闻'}}
+      </button>
+      <button class="action-btn secondary-btn" bindtap="onOpenOriginal">打开原文</button>
+    </view>
+  </view>
+
+  <view class="panel ai-panel">
+    <view class="panel-head">
+      <view class="panel-title">AI 导读</view>
+      <view class="refresh-link" bindtap="onRefreshInsight">{{refreshInsightLabel}}</view>
+    </view>
+    <view class="ai-summary">{{article.aiSummary}}</view>
+    <view class="ai-angle">{{article.aiAngle}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">正文速览</view>
+    <block wx:for="{{article.content}}" wx:key="index">
+      <view class="paragraph">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="panel">
+    <view class="panel-title">关键词</view>
+    <view class="tag-list">
+      <text wx:for="{{article.tags}}" wx:key="index" class="tag">{{item}}</text>
+    </view>
+  </view>
+</view>

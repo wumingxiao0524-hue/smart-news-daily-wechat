@@ -1,0 +1,39 @@
+<view class="page {{tabSwipeClass}}" bindtouchstart="onTabSwipeStart" bindtouchend="onTabSwipeEnd">
+  <view class="hero">
+    <view class="hero-title">智闻订阅</view>
+    <view class="hero-subtitle">关注项会根据当前新闻自动生成，不使用固定频道模板。</view>
+  </view>
+
+  <form bindsubmit="onSubmit" data-swipe-ignore="true">
+    <view class="panel">
+      <view class="setting-row">
+        <view class="setting-main">
+          <view class="setting-title">每日晨报</view>
+          <view class="setting-desc">开启后，首页会按你的关注主题生成推荐内容。</view>
+        </view>
+        <switch checked="{{form.morningEnabled}}" color="#1A73E8" bindchange="onMorningSwitch" data-swipe-ignore="true" />
+      </view>
+
+      <view class="section">
+        <view class="label">推送时间</view>
+        <picker mode="time" value="{{form.pushTime}}" bindchange="onTimeChange" data-swipe-ignore="true">
+          <view class="picker" data-swipe-ignore="true">{{form.pushTime}}</view>
+        </picker>
+      </view>
+
+      <view class="section">
+        <view class="label">关注主题</view>
+        <checkbox-group class="channel-grid" bindchange="onCategoryChange">
+          <label class="channel-item {{item.checked ? 'channel-active' : ''}}" wx:for="{{categories}}" wx:key="id" data-swipe-ignore="true">
+            <checkbox class="channel-checkbox" value="{{item.id}}" checked="{{item.checked}}" color="#1A73E8" data-swipe-ignore="true" />
+            <text>{{item.name}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+    </view>
+
+    <button class="submit-btn" formType="submit" data-swipe-ignore="true">保存订阅</button>
+  </form>
+
+  <view wx:if="{{savedAtText}}" class="tips">上次保存：{{savedAtText}}</view>
+</view>

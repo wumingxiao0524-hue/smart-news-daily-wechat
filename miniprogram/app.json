@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/newsList/newsList",
+    "pages/hotRank/hotRank",
+    "pages/newsDetail/newsDetail",
+    "pages/original/original",
+    "pages/subscribe/subscribe",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "backgroundColor": "#F8FAFD",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F8FAFD",
+    "navigationBarTitleText": "智闻每日",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#5F6368",
+    "selectedColor": "#1A73E8",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "\u9996\u9875",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home.png"
+      },
+      {
+        "pagePath": "pages/newsList/newsList",
+        "text": "\u5206\u7c7b",
+        "iconPath": "images/icons/goods.png",
+        "selectedIconPath": "images/icons/goods.png"
+      },
+      {
+        "pagePath": "pages/hotRank/hotRank",
+        "text": "\u70ed\u699c",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business.png"
+      },
+      {
+        "pagePath": "pages/subscribe/subscribe",
+        "text": "\u8ba2\u9605",
+        "iconPath": "images/icons/examples.png",
+        "selectedIconPath": "images/icons/examples.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "\u6211\u7684",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

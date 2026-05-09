@@ -1,0 +1,27 @@
+<web-view wx:if="{{url}}" src="{{url}}"></web-view>
+
+<view wx:elif="{{article}}" class="original-page">
+  <view class="source-row">
+    <text class="source-badge">{{article.categoryName}}</text>
+    <text class="source-meta">{{article.source}} · {{article.timeText}}</text>
+  </view>
+
+  <view class="title">{{article.title}}</view>
+  <view class="summary">{{article.summary}}</view>
+
+  <view class="content-card">
+    <view class="card-title">原文详情</view>
+    <block wx:for="{{article.paragraphs}}" wx:key="index">
+      <view class="paragraph">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="notice">
+    当前新闻未配置可直接访问的具体网页链接，已为你展示该条新闻的完整原文内容。
+  </view>
+</view>
+
+<view wx:else class="empty-page">
+  <view class="empty-title">暂无原文链接</view>
+  <view class="empty-desc">这条新闻暂时没有可展示的原文详情。</view>
+</view>

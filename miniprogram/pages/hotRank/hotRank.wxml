@@ -1,0 +1,46 @@
+<view class="page {{tabSwipeClass}}" bindtouchstart="onTabSwipeStart" bindtouchend="onTabSwipeEnd">
+  <view class="hero">
+    <view class="hero-kicker">AI 聚合热度</view>
+    <view class="hero-title">全网新闻热度排行榜</view>
+    <view class="hero-subtitle">{{updateText}}</view>
+  </view>
+
+  <scroll-view class="category-scroll" scroll-x enable-flex show-scrollbar="{{false}}" data-swipe-ignore="true">
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-chip {{item.activeClass}}"
+      data-swipe-ignore="true"
+      data-category="{{item.id}}"
+      bindtap="onSelectCategory"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{topArticle}}" class="top-card" data-id="{{topArticle.id}}" bindtap="onOpenDetail">
+    <view class="top-rank">TOP 1</view>
+    <view class="top-title">{{topArticle.title}}</view>
+    <view class="top-meta">{{topArticle.heatLabel}}热度 · {{topArticle.heatSource}}</view>
+  </view>
+
+  <view class="rank-panel">
+    <block wx:for="{{rankArticles}}" wx:key="id">
+      <view class="rank-item" data-id="{{item.id}}" bindtap="onOpenDetail">
+        <view class="rank-no {{item.rankClass}}">{{item.rank}}</view>
+        <view class="rank-main">
+          <view class="rank-title">{{item.title}}</view>
+          <view class="rank-meta">{{item.categoryName}} · {{item.source}}</view>
+        </view>
+        <view class="rank-heat">
+          <view class="heat-value">{{item.heatLabel}}</view>
+          <view class="heat-trend {{item.trendClass}}">{{item.trendText}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{rankArticles.length === 0}}" class="empty">
+    当前分类暂无热榜内容，请切换其他频道。
+  </view>
+</view>

@@ -1,0 +1,144 @@
+page {
+  background: #f8fafd;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 48rpx;
+  animation: pageRise 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-card,
+.panel {
+  border: 1rpx solid #dadce0;
+  border-radius: 16rpx;
+  background: #ffffff;
+}
+
+.profile-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  overflow: hidden;
+  padding: 26rpx;
+}
+
+.profile-card::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6rpx;
+  background: #1a73e8;
+  content: "";
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #202124;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.profile-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  color: #202124;
+  font-size: 34rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.intro {
+  overflow: hidden;
+  margin-top: 8rpx;
+  color: #5f6368;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel {
+  margin-top: 22rpx;
+  padding: 24rpx;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin-bottom: 12rpx;
+}
+
+.panel-title {
+  color: #202124;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.panel-count,
+.clear-btn {
+  flex-shrink: 0;
+  color: #1a73e8;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.list-item {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f1f3f4;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.list-item:active {
+  opacity: 0.78;
+  transform: translateX(4rpx);
+}
+
+.list-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.item-title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #202124;
+  font-size: 28rpx;
+  font-weight: 800;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.item-meta {
+  margin-top: 10rpx;
+  color: #80868b;
+  font-size: 22rpx;
+}
+
+.empty-text {
+  padding: 26rpx 0 10rpx;
+  color: #80868b;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.clear-btn:active {
+  opacity: 0.86;
+  transform: scale(0.98);
+}

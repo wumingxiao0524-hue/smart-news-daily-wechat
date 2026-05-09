@@ -1,0 +1,41 @@
+<view class="page {{tabSwipeClass}}" bindtouchstart="onTabSwipeStart" bindtouchend="onTabSwipeEnd">
+  <view class="profile-card">
+    <view class="avatar">AI</view>
+    <view class="profile-main">
+      <view class="name">我的新闻</view>
+      <view class="intro">{{subscribeText}}</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-head">
+      <view class="panel-title">我的收藏</view>
+      <view class="panel-count">{{favoriteArticles.length}}</view>
+    </view>
+    <block wx:if="{{favoriteArticles.length > 0}}">
+      <block wx:for="{{favoriteArticles}}" wx:key="id">
+        <view class="list-item" data-id="{{item.id}}" bindtap="onOpenDetail">
+          <view class="item-title">{{item.title}}</view>
+          <view class="item-meta">{{item.source}} · {{item.timeText}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-text">还没有收藏，阅读详情时可以收藏重要新闻。</view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-head">
+      <view class="panel-title">最近阅读</view>
+      <view class="clear-btn" bindtap="onClearHistory">清空</view>
+    </view>
+    <block wx:if="{{history.length > 0}}">
+      <block wx:for="{{history}}" wx:key="id">
+        <view class="list-item" data-id="{{item.id}}" bindtap="onOpenDetail">
+          <view class="item-title">{{item.title}}</view>
+          <view class="item-meta">{{item.source}} · {{item.viewedAtText}}</view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-text">还没有阅读记录。</view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="page {{tabSwipeClass}}" bindtouchstart="onTabSwipeStart" bindtouchend="onTabSwipeEnd">
+  <form class="search-box" bindsubmit="onSubmitSearch" data-swipe-ignore="true">
+    <view class="search-inner" data-swipe-ignore="true">
+      <view class="search-field" data-swipe-ignore="true">
+        <view class="search-icon" data-swipe-ignore="true"></view>
+        <input
+          class="search-input"
+          data-swipe-ignore="true"
+          placeholder="{{searchPlaceholder}}"
+          confirm-type="search"
+          value="{{keyword}}"
+          bindinput="onKeywordInput"
+          bindconfirm="onSubmitSearch"
+        />
+      </view>
+    </view>
+  </form>
+
+  <scroll-view class="category-scroll" scroll-x enable-flex show-scrollbar="{{false}}" data-swipe-ignore="true">
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="category-chip {{item.activeClass}}"
+      data-swipe-ignore="true"
+      data-category="{{item.id}}"
+      bindtap="onSelectCategory"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view class="summary-bar">
+    <text>按时间排序，点击新闻查看详情</text>
+    <text class="reset" bindtap="onResetFilters">重置</text>
+  </view>
+
+  <block wx:if="{{filteredArticles.length > 0}}">
+    <block wx:for="{{filteredArticles}}" wx:key="id">
+      <view class="news-card" data-id="{{item.id}}" bindtap="onOpenDetail">
+        <image class="news-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="news-body">
+          <view class="news-title">{{item.title}}</view>
+          <view class="news-summary">{{item.summary}}</view>
+          <view class="news-footer">
+            <text class="badge">{{item.categoryName}}</text>
+            <text class="meta">{{item.heatLabel}}热度 · {{item.source}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:else class="empty">
+    暂无匹配新闻，试试调整搜索内容或切换频道。
+  </view>
+</view>
