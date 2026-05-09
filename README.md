@@ -2,12 +2,6 @@
 
 「智闻每日」是一个基于微信原生小程序与微信云开发的 AI 新闻聚合项目。它面向移动端碎片化阅读场景，提供 AI 晨报、新闻搜索、全网热榜、订阅偏好、收藏历史、详情解读和原文跳转等功能。
 
-英文仓库名建议使用：
-
-```text
-smart-news-daily-miniprogram
-```
-
 ## 核心功能
 
 - 首页展示 AI 生成的每日新闻摘要。
@@ -83,12 +77,6 @@ cloudfunctions/fetchLatestNews
 5. 部署 `fetchLatestNews` 云函数。
 6. 编译运行。
 
-## 开源注意事项
-
-- 不要提交 `project.private.config.json`。
-- 不要把云环境密钥、第三方 API Key、后台账号密码写进前端代码。
-- 本项目已经把旧示例大图加入 `packOptions.ignore`，避免无用资源进入小程序包。
-- 如果你要彻底减小仓库体积，可以删除 `miniprogram/images` 中未引用的旧示例图片。
 
 ## 目录结构
 
